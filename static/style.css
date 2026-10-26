@@ -1,0 +1,34 @@
+* { box-sizing: border-box; }
+:root { color-scheme: light; --ink: #172033; --muted: #657087; --line: #e1e6ef; --accent: #3458d4; --bg: #f5f7fb; }
+body { margin: 0; font-family: system-ui, -apple-system, Segoe UI, sans-serif; background: var(--bg); color: var(--ink); }
+.container { width: min(1080px, calc(100% - 32px)); margin: 40px auto; }
+.hero { padding: 30px 0 20px; }
+.eyebrow { color: var(--accent); font-size: .78rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; }
+h1 { font-size: clamp(2.2rem, 5vw, 3.4rem); margin: 8px 0; letter-spacing: -.04em; }
+h2 { margin-top: 0; font-size: 1.25rem; }
+p { line-height: 1.55; }
+.hero p, .muted { color: var(--muted); }
+.panel { background: white; border: 1px solid var(--line); border-radius: 18px; padding: 24px; margin: 18px 0; box-shadow: 0 8px 24px rgba(30, 45, 80, .04); }
+form { display: grid; gap: 10px; }
+label { font-size: .92rem; font-weight: 650; margin-top: 8px; }
+input { min-width: 0; width: 100%; padding: 11px 12px; border: 1px solid #cbd3e1; border-radius: 9px; font: inherit; background: white; }
+button, .button { display: inline-block; border: 0; border-radius: 9px; background: var(--accent); color: white; padding: 11px 15px; font: inherit; font-weight: 700; cursor: pointer; text-decoration: none; text-align: center; }
+button:hover, .button:hover { filter: brightness(.94); }
+button { margin-top: 5px; }
+.secondary { background: #edf1ff; color: #233fa6; }
+.table-wrap { width: 100%; overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; min-width: 760px; }
+th, td { text-align: left; vertical-align: top; border-bottom: 1px solid var(--line); padding: 13px 10px; font-size: .9rem; }
+th { color: var(--muted); font-size: .8rem; }
+.actions { min-width: 260px; display: grid; gap: 9px; }
+.decrypt-form { display: grid; grid-template-columns: minmax(100px, 1fr) auto; gap: 7px; }
+.decrypt-form input { padding: 9px; }
+.decrypt-form button { margin: 0; }
+.empty { background: #f8f9fc; border: 1px dashed #cbd3e1; padding: 20px; border-radius: 10px; color: var(--muted); }
+.messages { display: grid; gap: 8px; }
+.message { border-radius: 10px; padding: 12px 14px; }
+.success { background: #e9f8ef; color: #17663a; }
+.error { background: #fff0f0; color: #9c2626; }
+footer { padding: 18px 0 32px; color: var(--muted); font-size: .85rem; }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+@media (max-width: 600px) { .container { margin-top: 20px; } .panel { padding: 17px; } }

@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SecureImage — Berbagi File Terenkripsi</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <main class="container">
+    <header class="hero">
+      <div class="eyebrow">AES-256-GCM · PBKDF2</div>
+      <h1>SecureImage</h1>
+      <p>Enkripsi gambar, simpan file terenkripsi, dan uji dekripsi dari perangkat lain.</p>
+    </header>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        <section class="messages" aria-live="polite">
+          {% for category, message in messages %}
+            <div class="message {{ category }}">{{ message }}</div>
+          {% endfor %}
+        </section>
+      {% endif %}
+    {% endwith %}
+
+    <section class="panel">
+      <h2>1. Enkripsi dan simpan gambar</h2>
+      <p class="muted">Gambar asli tidak disimpan di database; yang disimpan adalah hasil terenkripsi (.enc).</p>
+      <form action="{{ url_for('encrypt_upload') }}" method="post" enctype="multipart/form-data">
+        <label for="image">Pilih gambar (PNG, JPG, JPEG, WEBP; maks. 10 MB)</label>
+        <input id="image" name="image" type="file" accept=".png,.jpg,.jpeg,.webp,image/png,image/jpeg,image/webp" required>
+        <label for="password">Kata sandi enkripsi (minimal 8 karakter)</label>
+        <input id="password" name="password" type="password" minlength="8" autocomplete="new-password" required>
+        <button type="submit">Enkripsi dan simpan</button>
+      </form>
+    </section>
+
+    <section class="panel">
+      <h2>2. File terenkripsi yang tersedia</h2>
+      <p class="muted">Bagikan ID file atau tautan situs kepada orang lain. Mereka perlu kata sandi yang benar untuk dekripsi.</p>
+      {% if files %}
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>ID</th><th>Nama file</th><th>Waktu upload</th><th>Ukuran asli</th><th>Aksi</th></tr></thead>
+            <tbody>
+              {% for file in files %}
+                <tr>
+                  <td>#{{ file.id }}</td>
+                  <td>{{ file.original_name }}</td>
+                  <td>{{ file.created_at }}</td>
+                  <td>{{ "%.1f"|format(file.size_bytes / 1024) }} KB</td>
+                  <td class="actions">
+                    <a class="button secondary" href="{{ url_for('download_encrypted', file_id=file.id) }}">Unduh .enc</a>
+                    <form class="decrypt-form" action="{{ url_for('decrypt_file', file_id=file.id) }}" method="post">
+                      <label class="sr-only" for="password-{{ file.id }}">Kata sandi file {{ file.id }}</label>
+                      <input id="password-{{ file.id }}" name="password" type="password" placeholder="Kata sandi" autocomplete="off" required>
+                      <button type="submit">Dekripsi</button>
+                    </form>
+                  </td>
+                </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      {% else %}
+        <div class="empty">Belum ada file. Unggah gambar pertama untuk memulai pengujian.</div>
+      {% endif %}
+    </section>
+
+    <footer>
+      Prototipe akademik SecureImage. Jangan unggah gambar rahasia atau sensitif ke demo publik.
+    </footer>
+  </main>
+</body>
+</html>
