@@ -26,7 +26,7 @@
 
     <section class="panel">
       <h2>1. Enkripsi dan simpan gambar</h2>
-      <p class="muted">Gambar asli tidak disimpan di database; yang disimpan adalah hasil terenkripsi (.enc).</p>
+      <p class="muted">Gambar asli tidak disimpan di database (.enc).</p>
       <form action="{{ url_for('encrypt_upload') }}" method="post" enctype="multipart/form-data">
         <label for="image">Pilih gambar (PNG, JPG, JPEG, WEBP; maks. 10 MB)</label>
         <input id="image" name="image" type="file" accept=".png,.jpg,.jpeg,.webp,image/png,image/jpeg,image/webp" required>
@@ -38,7 +38,7 @@
 
     <section class="panel">
       <h2>2. File terenkripsi yang tersedia</h2>
-      <p class="muted">Bagikan ID file atau tautan situs kepada orang lain. Mereka perlu kata sandi yang benar untuk dekripsi.</p>
+      <p class="muted">..</p>
       {% if files %}
         <div class="table-wrap">
           <table>
